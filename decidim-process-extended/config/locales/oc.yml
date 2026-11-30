@@ -25,6 +25,8 @@ oc:
           form:
             appear_home: Sortir al home (imatge)
             select_an_area: Selecciona una departament
+            social: Social
+            social_networks: Xarxes socials
       pages:
         home:
           highlighted_processes:
@@ -35,6 +37,7 @@ oc:
         area: Departament
         participatory_scope: Què es decideix
         participatory_structure: Com es decideix
+        social_networks_title: Visita aguest procès a
     projects:
       filters:
         category: Eixos de debat
@@ -60,6 +63,7 @@ oc:
             </ul>
           email_outro: Recebètz aquesta notificacion perque s'es creat l'espaci participatiu "%{resource_title}".
           email_subject: S'es creat l'espaci participatiu "%{resource_title}".
+          notification_title: "%{author_name} ha creat l'espai participatiu <a href='%{resource_url}'>%{resource_title}</a>."
         published:
           regulation: Regulacion publicada
           process: Procès publicat
@@ -76,6 +80,7 @@ oc:
             </ul>
           email_outro: Recebètz aquesta notificacion perque s'es publicat l'espaci participatiu "%{resource_title}".
           email_subject: S'es publicat l'espaci participatiu "%{resource_title}".
+          notification_title: "%{author_name} ha creat l'espai participatiu <a href='%{resource_url}'>%{resource_title}</a>."
       publish_proposals_event:
         email_intro: S'han ahijut naues prepauses ar espaci "%{participatory_space_title}", que seguisses. Pòdes veir es naues prepauses en tot seguir <a href="%{participatory_space_url}">aguest lligam</a>.
   activemodel:
@@ -92,6 +97,11 @@ oc:
         facilitators: Entitats dinamitzadores
         has_summary_record: Disposa de retorn
         promoting_unit: Unitat promotora
+        facebook: Facebook
+        github: GitHub
+        instagram: Instagram
+        twitter: X
+        youtube: YouTube
       participatory_process_step:
         title: Nom de la fase
   layouts:
