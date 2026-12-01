@@ -422,7 +422,7 @@ GEM
       ruby-progressbar
     decidim-challenges (0.9.0)
       decidim-core (~> 0.31)
-    decidim-department_admin (0.12.0)
+    decidim-department_admin (0.13.0)
       decidim-admin (~> 0.31.0)
       decidim-core (~> 0.31.0)
     decidim-idcat_mobil (0.9.0)
@@ -1119,7 +1119,7 @@ DEPENDENCIES
   decidim-cdtb (~> 0.5.6)
   decidim-challenges (~> 0.9.0)
   decidim-collaborative_texts!
-  decidim-department_admin (~> 0.12.0)
+  decidim-department_admin (~> 0.13.0)
   decidim-dev!
   decidim-elections!
   decidim-home!
@@ -1224,7 +1224,7 @@ CHECKSUMS
   decidim-comments (0.31.9)
   decidim-core (0.31.9)
   decidim-debates (0.31.9)
-  decidim-department_admin (0.12.0) sha256=a668b2614b0de7cbb2d03322daaf68e787b84f37f8539b74b36e868250a60db7
+  decidim-department_admin (0.13.0) sha256=01710922369a064854f20bd9d6efc03de1d6d1a5f006bc87ddfb06ddb5f27529
   decidim-dev (0.31.9)
   decidim-elections (0.31.9)
   decidim-forms (0.31.9)
