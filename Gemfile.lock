@@ -1135,6 +1135,7 @@ DEPENDENCIES
   delayed_job_active_record
   dotenv (~> 3.2.0)
   faker
+  hexapdf (~> 1.1.0)
   letter_opener_web (~> 3.0)
   listen
   puma
