@@ -16,10 +16,19 @@ RDoc::Task.new(:rdoc) do |rdoc|
   rdoc.rdoc_files.include("lib/**/*.rb")
 end
 
-require "decidim/dev/common_rake"
+APP_RAKEFILE = File.expand_path("test/dummy/Rakefile", __dir__)
+load "rails/tasks/engine.rake"
 
-desc "Generates a dummy app for testing"
-task test_app: "decidim:generate_external_test_app"
+load "rails/tasks/statistics.rake"
 
-desc "Generates a development app."
-task development_app: "decidim:generate_external_development_app"
+require "bundler/gem_tasks"
+
+require "rake/testtask"
+
+Rake::TestTask.new(:test) do |t|
+  t.libs << "test"
+  t.pattern = "test/**/*_test.rb"
+  t.verbose = false
+end
+
+task default: :test

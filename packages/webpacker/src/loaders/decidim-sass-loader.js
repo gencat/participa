@@ -4,23 +4,23 @@ const path = require("path");
 const { config: { additional_paths: loadPaths, stylesheet_imports: stylesheetImports  } } = require("shakapacker");
 
 const decidimImporter = {
-  canonicalize(importerUrl, options) {
-    if (options.fromImport) {
+  canonicalize(importUrl, options) {
+    if (!options.fromImport) {
       return null;
     }
-    if (!importerUrl.startsWith("decidim:")) {
+    if (!importUrl.startsWith("!decidim-style-")) {
       return null;
     }
-    return new URL(importerUrl);
+    return new URL(`decidim:${importUrl}`);
   },
   load(canonicalUrl) {
-    const matches = decodeURI(canonicalUrl.toString()).match(/^decidim:style-([^[]+)\[([^\]]+)\]$/);
+    const matches = decodeURI(canonicalUrl.toString()).match(/^decidim:!decidim-style-([^[]+)\[([^\]]+)\]$/);
     if (!matches) {
-      return { contents: "@mixin styles {}", syntax: "scss" };
+      return { contents: "", syntax: "scss" };
     }
 
     if (!stylesheetImports) {
-      return { contents: "@mixin styles {}", syntax: "scss" };
+      return { contents: "", syntax: "scss" };
     }
 
     const type = matches[1];
@@ -29,19 +29,12 @@ const decidimImporter = {
       // If the group is not defined, return an empty configuration because
       // otherwise the importer would continue finding the asset through
       // paths which obviously fails.
-      return { contents: "@mixin styles {}", syntax: "scss" };
+      return { contents: "", syntax: "scss" };
     }
 
-    const statements = stylesheetImports[type][group].map((style) => `@include meta.load-css("${style}");`);
-    const contents = `
-      @use "sass:meta";
+    const statements = stylesheetImports[type][group].map((style) => `@import "${style}";`);
 
-      @mixin styles {
-        ${statements.join("\n")}
-      }
-    `;
-
-    return { contents, syntax: "scss" };
+    return { contents: statements.join("\n"), syntax: "scss" };
   }
 };
 
@@ -65,7 +58,7 @@ module.exports = function(content) { // eslint-disable-line no-undef
         sourceMap: true,
         sourceMapIncludeSources: true,
         style: "expanded"
-      }
+      },
     );
   } catch (error) {
     if (error.span && typeof error.span.url !== "undefined") {

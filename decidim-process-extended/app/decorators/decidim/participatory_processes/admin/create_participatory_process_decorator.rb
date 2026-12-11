@@ -4,13 +4,12 @@ module Decidim::ParticipatoryProcesses::Admin::CreateParticipatoryProcessDecorat
   def self.decorate
     klass = Decidim::ParticipatoryProcesses::Admin::CreateParticipatoryProcess
     klass.class_eval do
-      fetch_form_attributes :organization, :title, :subtitle, :weight, :slug, :description,
+      fetch_form_attributes :organization, :title, :subtitle, :weight, :slug, :hashtag, :description,
                             :short_description, :promoted, :taxonomizations, :announcement,
                             :private_space, :developer_group, :local_area, :target,
                             :participatory_scope, :participatory_structure, :meta_scope, :start_date, :end_date,
                             :participatory_process_group,
-                            :cost, :has_summary_record, :promoting_unit, :facilitators, :email,
-                            :twitter_handler, :facebook_handler, :instagram_handler, :youtube_handler, :github_handler
+                            :cost, :has_summary_record, :promoting_unit, :facilitators, :email
 
       private
 

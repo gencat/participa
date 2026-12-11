@@ -18,9 +18,6 @@ Gem::Specification.new do |s|
 
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]
 
-  s.add_dependency "decidim-core", Decidim::Regulations::DECIDIM_VER
-  s.add_dependency "decidim-participatory_processes", Decidim::Regulations::DECIDIM_VER
-  s.add_development_dependency "decidim-dev", Decidim::Regulations::DECIDIM_VER
-
+  s.add_dependency "rails", "~> 7.0.8"
   s.metadata["rubygems_mfa_required"] = "true"
 end
