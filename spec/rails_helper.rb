@@ -15,7 +15,6 @@ require "rspec/rails"
 # Allow generating a dummy application to test your module
 Decidim::Dev.dummy_app_path = File.expand_path(File.join(__dir__, ".."))
 require "decidim/dev/test/base_spec_helper"
-require_relative "support/capybara_chrome_storage_reset"
 
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
@@ -27,7 +26,7 @@ rescue ActiveRecord::PendingMigrationError => e
 end
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_paths = ["#{Rails.root}/spec/fixtures"]
+  config.fixture_path = "#{Rails.root}/spec/fixtures"
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false

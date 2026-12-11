@@ -5,23 +5,15 @@ module.exports = {
     es6: true,
     es2021: true
   },
-  extends: [
-    "eslint:recommended",
-    "plugin:import/recommended",
-    "plugin:react/recommended",
-    "prettier"
-  ],
+  extends: ["eslint:recommended", "plugin:react/recommended", "prettier"],
   parserOptions: {
     ecmaFeatures: {
       experimentalObjectRestSpread: true,
       jsx: true
     },
-    sourceType: "module",
-    ecmaVersion: "latest"
+    sourceType: "module"
   },
-  plugins: [
-    "react",
-    "import",
+  plugins: ["react",
     "no-relative-import-paths"
   ],
   globals: {

@@ -1,18 +1,7 @@
-/.bundle/
-/.yardoc
-/_yardoc/
-/coverage/
-/doc/
-/pkg/
-/spec/reports/
-/tmp/
+.bundle/
 log/*.log
-
-# rspec failure tracking
-.rspec-failures
-
-# default test application
-spec/decidim_dummy_app
-
-# default development application
-development_app
+pkg/
+test/dummy/db/*.sqlite3
+test/dummy/db/*.sqlite3-journal
+test/dummy/log/*.log
+test/dummy/tmp/

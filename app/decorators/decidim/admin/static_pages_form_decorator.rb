@@ -8,10 +8,10 @@ module Decidim::Admin::StaticPagesFormDecorator
 
       attribute :attachment, ::Decidim::AttachmentForm
 
-      attachments_attribute :attachments
+      attachments_attribute :documents
 
       def map_model(model)
-        self.attachments = model.attachments
+        self.documents = model.attachments
       end
     end
   end
