@@ -462,6 +462,8 @@ GEM
     devise-jwt (0.12.1)
       devise (~> 4.0)
       warden-jwt_auth (~> 0.10)
+    devise-security (0.18.0)
+      devise (>= 4.3.0)
     devise_invitable (2.0.14)
       actionmailer (>= 5.0)
       devise (>= 4.6)
@@ -1127,6 +1129,7 @@ DEPENDENCIES
   decidim-verifications-members_picker (~> 0.4.1)
   deface
   delayed_job_active_record
+  devise-security (~> 0.18.0)
   dotenv (~> 3.2.0)
   faker
   letter_opener_web (~> 3.0)

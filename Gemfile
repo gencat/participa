@@ -31,6 +31,7 @@ gem "uri", "~> 1.1.1"
 
 gem "puma"
 
+gem "devise-security", "~> 0.18.0"
 gem "dotenv", "~> 3.2.0"
 gem "wkhtmltopdf-binary"
 
