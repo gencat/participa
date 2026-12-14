@@ -93,13 +93,6 @@ Extends `ProposalSerializer` to include the `authors_names` field (array with au
 
 ---
 
-### Meetings
-
-#### `decidim/meetings/meeting_card_metadata_cell_decorator.rb`
-Extends `MeetingCardMetadataCell` with `prepend` to add the **participatory process name** as metadata in the meeting card, but only when viewed from a different context than the space it belongs to (for example, when listing all meetings from a different space). Until Decidim 0.30 it was in `app/overrides/decidim/meetings/meeting_card_metadata_cell_extension.rb`.
-
----
-
 ### Assemblies (Consells)
 
 Adds a "list mode" option to the "Related assemblies" ("Consells relacionats") content block of the **assembly homepage**, which shows the children assemblies. When it is enabled, the children assemblies are shown as a compact list (the search card, `card_for(assembly, size: :s)`) instead of the default grid of big cards. The block of the process homepage and the highlighted assemblies block of the organization homepage are not changed.
