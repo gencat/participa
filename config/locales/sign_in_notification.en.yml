@@ -1,0 +1,10 @@
+en:
+  sign_in_notification:
+    subject: "New sign-in to your account"
+    greeting: "Hello, %{user_name}"
+    intro: "A sign-in to your account occurred from an unfamiliar browser."
+    time: "Time"
+    browser: "Browser"
+    ip: "IP address"
+    guidance: "If you do not recognize this sign-in, immediately change your password and contact support."
+    unknown_browser: "Unknown browser"

@@ -1,0 +1,10 @@
+es:
+  sign_in_notification:
+    subject: "Nuevo inicio de sesión en su cuenta"
+    greeting: "Hola, %{user_name}"
+    intro: "Se ha iniciado una sesión en su cuenta desde un navegador desconocido."
+    time: "Hora"
+    browser: "Navegador"
+    ip: "Dirección IP"
+    guidance: "Si no reconoce este inicio de sesión, cambie inmediatamente la contraseña y póngase en contacto con el soporte."
+    unknown_browser: "Navegador desconocido"

@@ -1,0 +1,11 @@
+<p><%= I18n.t("sign_in_notification.greeting", user_name: @user.name) %></p>
+<p><%= I18n.t("sign_in_notification.intro") %></p>
+<dl>
+  <dt><%= I18n.t("sign_in_notification.time") %></dt>
+  <dd><%= l(@authenticated_at.in_time_zone, format: :long) %></dd>
+  <dt><%= I18n.t("sign_in_notification.browser") %></dt>
+  <dd><%= @browser %></dd>
+  <dt><%= I18n.t("sign_in_notification.ip") %></dt>
+  <dd><%= @ip %></dd>
+</dl>
+<p><%= I18n.t("sign_in_notification.guidance") %></p>

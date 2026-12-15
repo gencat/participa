@@ -8,6 +8,10 @@ ca:
               attached_to:
                 required: Requerit
   decidim:
+    open_data:
+      help:
+        proposals:
+          authors_names: Noms dels autors de la proposta
     components:
       proposals:
         settings:

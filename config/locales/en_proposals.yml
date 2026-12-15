@@ -1,6 +1,10 @@
 ---
 en:
   decidim:
+    open_data:
+      help:
+        proposals:
+          authors_names: Names of the proposal authors
     events:
       proposals:
         proposals_answers_imported:

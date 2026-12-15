@@ -17,11 +17,9 @@ describe "Meeting card metadata", type: :system do
       visit "/meetings"
     end
 
-    it "shows participatory process name for each meeting card" do
-      expect(page).to have_content("Test participatory process")
-
+    it "shows participatory process name only once for each meeting card" do
       within("#meetings__meeting_#{meeting.id}") do
-        expect(page).to have_content("Test participatory process")
+        expect(page).to have_content("Test participatory process", count: 1)
       end
     end
   end

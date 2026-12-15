@@ -1,0 +1,42 @@
+ca:
+  errors:
+    messages:
+      taken_in_past: "ja s'ha utilitzat anteriorment."
+      equal_to_current_password: "ha de ser diferent de la contrasenya actual."
+      equal_to_email: "ha de ser diferent del correu electrònic."
+      password_complexity:
+        digit:
+          one: ha de contenir almenys un dígit
+          other: ha de contenir almenys %{count} dígits
+        lower:
+          one: ha de contenir almenys una lletra minúscula
+          other: ha de contenir almenys %{count} lletres minúscules
+        symbol:
+          one: ha de contenir almenys un símbol de puntuació
+          other: ha de contenir almenys %{count} símbols de puntuació
+        upper:
+          one: ha de contenir almenys una lletra majúscula
+          other: ha de contenir almenys %{count} lletres majúscules
+  devise:
+    invalid_captcha: "El text del captcha no és vàlid."
+    invalid_security_question: "La resposta a la pregunta de seguretat no és vàlida."
+    paranoid_verify:
+      code_required: "Introduïu el codi que us ha proporcionat el nostre equip de suport"
+    paranoid_verification_code:
+      updated: Codi de verificació acceptat
+      show:
+        submit_verification_code: Envia el codi de verificació
+        verification_code: Codi de verificació
+        submit: Envia
+    password_expired:
+      updated: "La vostra nova contrasenya s'ha desat."
+      change_required: "La vostra contrasenya ha caducat. Renoveu-la."
+      show:
+        renew_your_password: Renova la contrasenya
+        current_password: Contrasenya actual
+        new_password: Contrasenya nova
+        new_password_confirmation: Confirma la contrasenya nova
+        change_my_password: Canvia la contrasenya
+    failure:
+      session_limited: "Les vostres credencials d'inici de sessió s'han utilitzat en un altre navegador. Torneu a iniciar la sessió per continuar en aquest navegador."
+      expired: "El vostre compte ha caducat per inactivitat. Poseu-vos en contacte amb l'administrador del lloc."
