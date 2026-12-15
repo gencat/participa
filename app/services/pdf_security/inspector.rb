@@ -13,7 +13,7 @@ module PdfSecurity
   class Inspector
     OUTPUT_LIMIT = 64 * 1024
     CHUNK_SIZE = 64 * 1024
-    SCRIPT_PATH = Rails.root.join("lib/pdf_security/inspect_cli.rb").to_s
+    SCRIPT_PATH = Rails.root.join("bin/pdf_security_inspect.rb").to_s
     SEMAPHORE_MUTEX = Mutex.new
 
     class InspectorTimeout < StandardError; end

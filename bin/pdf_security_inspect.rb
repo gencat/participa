@@ -2,7 +2,7 @@
 
 require "hexapdf"
 require "json"
-require_relative "policy"
+require_relative "../lib/pdf_security/policy"
 
 path, limits = ARGV
 begin
