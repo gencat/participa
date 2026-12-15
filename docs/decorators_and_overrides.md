@@ -16,6 +16,7 @@ Decorators use the `class_eval` pattern within a `self.decorate` module method t
 Enables only the Devise Security `:session_limitable` module on `Decidim::User`. The project reuses the existing `unique_session_id` migration and column; it does not enable the other Devise Security modules or copy the upstream user model. A successful participant authentication replaces the account's browser-session identifier, and a mismatched browser session is rejected on its next authenticated request.
 
 The module uses the distinct name `Decidim::UserSessionDecorator` to avoid colliding with `Decidim::UserDecorator` from `decidim-department_admin`. Sharing that constant overwrites `decorate` during development reloads and removes department-admin extensions such as `department_admin?`.
+The reload regression test runs in an isolated test-environment process with reloading enabled, so it uses only the test database configuration locally and in CI.
 
 This feature applies to participant browser sessions only. Normal session inactivity timeout, separate system-administrator accounts, OAuth/JWT credentials, and rememberable-cookie duration are unchanged. An older valid rememberable cookie may still authenticate and replace the newer browser session.
 

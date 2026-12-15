@@ -13,8 +13,15 @@ RSpec.describe Decidim::UserSessionDecorator do
     expect(Decidim::User.devise_modules).to include(:session_limitable)
   end
 
-  it "preserves both extensions after development reloads" do
+  it "preserves both extensions after reloads" do
     script = <<~RUBY
+      require_relative "config/application"
+      Rails.application.config.before_initialize do
+        Rails.application.config.enable_reloading = true
+      end
+      require_relative "config/environment"
+      raise "Reloading is disabled" unless Rails.application.config.enable_reloading
+
       2.times do
         Rails.application.reloader.reload!
         raise "Session limiting was lost" unless Decidim::User.devise_modules.include?(:session_limitable)
@@ -24,8 +31,8 @@ RSpec.describe Decidim::UserSessionDecorator do
     RUBY
 
     output, status = Open3.capture2e(
-      { "RAILS_ENV" => "development" },
-      "bundle", "exec", "rails", "runner", script
+      { "RAILS_ENV" => "test" },
+      "bundle", "exec", "ruby", "-e", script
     )
 
     expect(status.success?).to be(true), output
