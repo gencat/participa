@@ -10,6 +10,23 @@ Decorators use the `class_eval` pattern within a `self.decorate` module method t
 
 ---
 
+### Participant session limiting
+
+#### `decidim/user_session_decorator.rb`
+Enables only the Devise Security `:session_limitable` module on `Decidim::User`. The project reuses the existing `unique_session_id` migration and column; it does not enable the other Devise Security modules or copy the upstream user model. A successful participant authentication replaces the account's browser-session identifier, and a mismatched browser session is rejected on its next authenticated request.
+
+The module uses the distinct name `Decidim::UserSessionDecorator` to avoid colliding with `Decidim::UserDecorator` from `decidim-department_admin`. Sharing that constant overwrites `decorate` during development reloads and removes department-admin extensions such as `department_admin?`.
+
+This feature applies to participant browser sessions only. Normal session inactivity timeout, separate system-administrator accounts, OAuth/JWT credentials, and rememberable-cookie duration are unchanged. An older valid rememberable cookie may still authenticate and replace the newer browser session.
+
+### Browser recognition and sign-in notifications
+
+The `Participa::SignInNotificationService` observes Warden's real `:authentication` event once through `config/initializers/sign_in_notifications.rb`. It recognizes a browser with a separate signed, account- and organization-bound cookie whose signed expiry is 90 days. Recognition is evidence only and never grants authentication. The cookie is renewed after successful real authentication, not ordinary requests or session restoration, and is retained on logout.
+
+An unfamiliar browser schedules a localized asynchronous mail through `SignInNotificationMailer`. Password, rememberable, and idCAT Mobil authentication use the same rules. Administrative impersonation and ordinary fetches do not trigger alerts. Repeated callbacks are de-duplicated within the request environment, but delivery is not promised to be exactly once.
+
+The notification includes authentication time, a short browser description, and `request.remote_ip` from the application's trusted-proxy configuration. It does not infer location and is not physical-device identification. Queue failures remain visible in Delayed Job and retries use the existing job infrastructure. Recognition is issued only after successful queue insertion.
+
 ### Organization and Participatory Spaces
 
 #### `decidim/organization_decorator.rb`
@@ -90,6 +107,7 @@ Allow to import Proposals with a Meeting as author.
 
 #### `lib/decidim/proposals/proposal_serializer_decorator.rb`
 Extends `ProposalSerializer` to include the `authors_names` field (array with author names) in exported proposal data, useful for CSV/Excel exports.
+The matching `decidim.open_data.help.proposals.authors_names` description is defined in the proposal locale files for all four available languages, for the open-data page and export help.
 
 ---
 

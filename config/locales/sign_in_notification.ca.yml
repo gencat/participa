@@ -1,0 +1,10 @@
+ca:
+  sign_in_notification:
+    subject: "Nou inici de sessió al vostre compte"
+    greeting: "Hola, %{user_name}"
+    intro: "S'ha iniciat una sessió al vostre compte des d'un navegador desconegut."
+    time: "Hora"
+    browser: "Navegador"
+    ip: "Adreça IP"
+    guidance: "Si no reconeixeu aquest inici de sessió, canvieu immediatament la contrasenya i contacteu amb el suport."
+    unknown_browser: "Navegador desconegut"

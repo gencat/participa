@@ -77,6 +77,10 @@ oc:
         one: Suport
         other: Suports
   decidim:
+    open_data:
+      help:
+        proposals:
+          authors_names: Noms dels autors de la proposicion
     admin:
       filters:
         proposals:
