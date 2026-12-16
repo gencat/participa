@@ -41,16 +41,6 @@ describe PdfSecurity::Policy do
     end
   end
 
-  it "rejects a transparency group reused as an action" do
-    document = HexaPDF::Document.new
-    group = document.add({ S: :Transparency, CS: :DeviceRGB })
-    page = document.pages.add
-    page[:Group] = group
-    page[:Annots] = [document.add({ Type: :Annot, Subtype: :Link, Rect: [0, 0, 10, 10], A: group })]
-
-    expect(inspect_bytes(document.write_to_string)[:reasons]).to include("prohibited_action")
-  end
-
   it "accepts passive page labels, output intents, and XObject transparency groups" do
     document = HexaPDF::Document.new
     page = document.pages.add
@@ -73,52 +63,53 @@ describe PdfSecurity::Policy do
     expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: include("javascript"))
   end
 
-  it "rejects prohibited indirect action chains in compressed object streams" do
+  it "rejects JavaScript in indirect action chains in compressed object streams" do
     document = HexaPDF::Document.new
     page = document.pages.add
-    action = document.add({ S: :Launch, F: "example" })
+    action = document.add({ S: :JavaScript, JS: "app.alert(1)" })
     page[:Annots] = [document.add({ Type: :Annot, Subtype: :Link, Rect: [0, 0, 10, 10],
                                     A: { S: :GoTo, D: [0, :Fit], Next: [action] } })]
     document.task(:optimize, object_streams: :generate, xref_streams: :generate)
 
-    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: include("prohibited_action"))
+    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
-  it "rejects actions in older incremental revisions" do
+  it "rejects JavaScript in older incremental revisions" do
     document = HexaPDF::Document.new
     page = document.pages.add
     page[:Annots] = [document.add({ Type: :Annot, Subtype: :Link, Rect: [0, 0, 10, 10],
-                                    A: { S: :Launch, F: "example" } })]
+                                    A: { S: :JavaScript, JS: "app.alert(1)" } })]
     source = StringIO.new(document.write_to_string)
     updated = HexaPDF::Document.new(io: source)
     updated.pages[0][:Annots] = []
     output = StringIO.new
     updated.write(output, incremental: true)
 
-    expect(inspect_bytes(output.string)).to include(status: "prohibited", reasons: include("prohibited_action"))
+    expect(inspect_bytes(output.string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
-  it "resolves actions against the revision in which they were referenced" do
+  it "resolves action types against the revision in which they were referenced" do
     document = HexaPDF::Document.new
     page = document.pages.add
-    action = document.add({ S: :UnknownAction })
+    action_type = document.add(:JavaScript)
+    action = document.add({ S: action_type, Next: [] })
     page[:Annots] = [document.add({ Type: :Annot, Subtype: :Link, Rect: [0, 0, 10, 10], A: action })]
     source = StringIO.new(document.write_to_string)
     updated = HexaPDF::Document.new(io: source)
-    updated.object(action.oid).value.replace({ S: :GoTo, D: [0, :Fit] })
+    updated.object(action_type.oid).value = :GoTo
     output = StringIO.new
     updated.write(output, incremental: true)
 
-    expect(inspect_bytes(output.string)).to include(status: "prohibited", reasons: include("prohibited_action"))
+    expect(inspect_bytes(output.string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
-  it "detects actions in outline items without confusing outline links with action chains" do
+  it "rejects JavaScript in outline items" do
     document = HexaPDF::Document.new
     document.pages.add
-    item = document.add({ Title: "Example", A: { S: :Launch, F: "example" } })
+    item = document.add({ Title: "Example", A: { S: :JavaScript, JS: "app.alert(1)" } })
     document.catalog[:Outlines] = document.add({ Type: :Outlines, First: item, Last: item, Count: 1 })
 
-    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: include("prohibited_action"))
+    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
   it "accepts passive signed PDFs without changing their bytes" do
@@ -146,30 +137,63 @@ describe PdfSecurity::Policy do
     document = HexaPDF::Document.new
     page = document.pages.add
     action = document.add({ S: :GoTo, D: [0, :Fit] })
-    action[:Next] = [action, { S: :Launch, F: "example" }]
+    action[:Next] = [action, { S: :JavaScript, JS: "app.alert(1)" }]
     page[:Annots] = [document.add({ Type: :Annot, Subtype: :Link, Rect: [0, 0, 10, 10], A: action })]
 
-    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: include("prohibited_action"))
+    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
   it "rejects JavaScript actions" do
     bytes = generated_pdf(action: { S: :JavaScript, JS: "app.alert(1)" })
 
-    result = inspect_bytes(bytes)
-    expect(result[:status]).to eq("prohibited")
-    expect(result[:reasons]).to include("javascript", "prohibited_action")
+    expect(inspect_bytes(bytes)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
-  it "rejects unsupported action types" do
-    bytes = generated_pdf(action: { S: :Launch, F: "example" })
+  it "rejects document-level JavaScript and field actions with JavaScript" do
+    document = HexaPDF::Document.new
+    page = document.pages.add
+    script = document.add({ S: :JavaScript, JS: "app.alert(1)" })
+    page[:AA] = { O: script }
+    document.catalog[:Names] = { JavaScript: { Names: ["init", script] } }
 
-    expect(inspect_bytes(bytes)[:reasons]).to include("prohibited_action")
+    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: ["javascript"])
   end
 
-  it "rejects non-HTTP URI actions" do
-    bytes = generated_pdf(action: { S: :URI, URI: "javascript:alert(1)" })
+  it "rejects javascript: URI actions" do
+    bytes = generated_pdf(action: { S: :URI, URI: " JavaScript:alert(1)" })
 
-    expect(inspect_bytes(bytes)[:reasons]).to include("prohibited_action")
+    expect(inspect_bytes(bytes)).to include(status: "prohibited", reasons: ["javascript"])
+  end
+
+  it "rejects XFA forms" do
+    document = HexaPDF::Document.new
+    document.pages.add
+    document.catalog[:AcroForm] = { Fields: [], XFA: document.add({}, stream: "<xdp/>") }
+
+    expect(inspect_bytes(document.write_to_string)).to include(status: "prohibited", reasons: ["xfa"])
+  end
+
+  it "accepts non-JavaScript actions, field actions, multimedia, and embedded files" do
+    document = HexaPDF::Document.new
+    page = document.pages.add
+    page[:AA] = { O: { S: :Launch, F: "example" } }
+    page[:Annots] = [
+      document.add({ Type: :Annot, Subtype: :FileAttachment, Rect: [0, 0, 10, 10],
+                     FS: { Type: :Filespec, F: "a.txt", EF: { F: document.add({}, stream: "a") } } }),
+      document.add({ Type: :Annot, Subtype: :RichMedia, Rect: [10, 0, 20, 10] }),
+      document.add({ Type: :Annot, Subtype: :Link, Rect: [20, 0, 30, 10], A: { S: :URI, URI: "file:///etc" } })
+    ]
+    document.catalog[:OpenAction] = { S: :Named, N: :Print }
+
+    expect(inspect_bytes(document.write_to_string)).to include(status: "clean", reasons: [])
+  end
+
+  it "accepts PDFs with dangling references and a damaged cross-reference table" do
+    document = HexaPDF::Document.new
+    document.pages.add[:Annots] = [HexaPDF::Reference.new(999, 0)]
+    bytes = document.write_to_string.sub(/startxref\s+\d+/, "startxref\n1")
+
+    expect(inspect_bytes(bytes)).to include(status: "clean", reasons: [])
   end
 
   it "allows HTTP and HTTPS URI actions" do
