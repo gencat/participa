@@ -9,7 +9,7 @@ describe Decidim::Admin::UpdateAttachment do
   let(:process) { create(:participatory_process, organization:) }
   let!(:attachment) { create(:attachment, :with_pdf, attached_to: process) }
   let(:user) { create(:user, organization:) }
-  let(:forbidden_blob) { upload_pdf(generated_pdf(action: { S: :Launch, F: "example" })) }
+  let(:forbidden_blob) { upload_pdf(generated_pdf(action: { S: :JavaScript, JS: "app.alert(1)" })) }
   let(:form_errors) { ActiveModel::Errors.new(Decidim::AttachmentForm.new) }
   let(:form) do
     double(
