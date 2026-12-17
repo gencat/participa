@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_25_111803) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_17_085758) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_trgm"
@@ -44,9 +44,6 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_111803) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "decidim_accountability_milestones", id: :serial, force: :cascade do |t|
@@ -500,6 +497,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_111803) do
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "render_format"
     t.index ["decidim_author_type", "decidim_author_id"], name: "index_collaborative_texts_suggestions_on_author"
     t.index ["document_version_id"], name: "index_collaborative_texts_suggestions_on_version_id"
   end
@@ -641,6 +639,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_111803) do
     t.index ["decidim_user_group_id"], name: "index_decidim_debates_debates_on_decidim_user_group_id"
     t.index ["deleted_at"], name: "index_decidim_debates_debates_on_deleted_at"
     t.index ["likes_count"], name: "index_decidim_debates_debates_on_likes_count"
+  end
+
+  create_table "decidim_demographics_demographics", force: :cascade do |t|
+    t.bigint "decidim_organization_id", null: false
+    t.boolean "collect_data", default: false, null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.index ["decidim_organization_id"], name: "decidim_demographics_demographics_on_organization_id"
   end
 
   create_table "decidim_department_admin_departments", force: :cascade do |t|
@@ -2207,6 +2213,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_25_111803) do
   add_foreign_key "decidim_budgets_projects", "decidim_budgets_budgets"
   add_foreign_key "decidim_categorizations", "decidim_categories"
   add_foreign_key "decidim_debates_debates", "decidim_scopes"
+  add_foreign_key "decidim_demographics_demographics", "decidim_organizations"
   add_foreign_key "decidim_department_admin_departments", "decidim_organizations"
   add_foreign_key "decidim_department_admin_user_departments", "decidim_department_admin_departments"
   add_foreign_key "decidim_department_admin_user_departments", "decidim_users"

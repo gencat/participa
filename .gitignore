@@ -54,3 +54,5 @@ coverage/
 storage/
 
 tailwind.config.js
+
+app/views/static/api/
