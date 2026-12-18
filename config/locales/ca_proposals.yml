@@ -44,6 +44,7 @@ ca:
               <li><b>body/ca:</b> Descripció en català. Això dependrà de la configuració d'idioma predeterminat a la teva plataforma.</li>
               <li><b>scope/id:</b> ID de l'Àmbit</li>
               <li><b>category/id:</b> ID de la Categoria</li>
+              <li><b>taxonomies/ids:</b> IDs de les taxonomies (si n'hi ha més d'una, separa-les amb una coma)</li>
               <li><b>external_author/name:</b> Nom de l'autor de la proposta extern a la plataforma Decidim</li>
               <li><b>meeting_url:</b> Url de la trobada a la plataforma Decidim</li>
               </ul>

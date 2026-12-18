@@ -25,7 +25,7 @@ es:
               El documento de importación debe contener los siguientes nombres de columna en caso de archivos CSV o Excel o nombres de claves en caso de archivos JSON:
               <ul>
               <li><b>title/es:</b> Título en castellano. Esto dependerá de la configuración de idioma predeterminado de tu plataforma.</li>
-              <li><b>body/en:</b> Descripción en castellano. Esto dependerá de la configuración de idioma predeterminado de tu plataforma.</li>
+              <li><b>body/es:</b> Descripción en castellano. Esto dependerá de la configuración de idioma predeterminado de tu plataforma.</li>
               <li><b>scope/id:</b> ID del ámbito</li>
               <li><b>category/id:</b> ID de la Categoría</li>
               <li><b>external_author/name:</b> Nombre del autor de la propuesta externo a la plataforma Decidim</li>
