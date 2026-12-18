@@ -199,7 +199,7 @@ GIT
 
 GIT
   remote: https://github.com/gencat/decidim-module-department_admin
-  revision: f27855162b0435f48313ef4f1cc849e8101f1b2c
+  revision: d8fc957bb78e476622d065085b65f2f7571fd2de
   branch: fixes/0.31
   specs:
     decidim-department_admin (0.13.1)
