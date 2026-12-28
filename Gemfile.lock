@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/CodiTramuntana/decidim
-  revision: 430f7475c66bd70a5694ba85db23536daf762f35
-  branch: release/0.31-stable
+  revision: 03f88b54ffcf587a456b6691677d81f5bc23b6d9
+  branch: backport/0.31/feat/unified_notification_on_proposes_loaded_massively
   specs:
     decidim (0.31.9)
       decidim-accountability (= 0.31.9)
